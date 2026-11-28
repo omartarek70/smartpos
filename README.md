@@ -2,7 +2,7 @@
 
 Point of sale and ERP for retail and wholesale shops (furniture, clothing, home textiles, appliances, wholesale): sales, purchases, stock per branch, customer debts and installments, profit reports.
 
-**Live demo:** https://smartpos-web.vercel.app (API on Render free tier, first request can take 30-60 s to wake up)
+**Live demo:** https://smartpos-eight-alpha.vercel.app (demo data; runs on an in-browser mock of the API, see below)
 **Stack:** React 18 + Vite + TypeScript, ASP.NET Core 8 Web API, EF Core, PostgreSQL (SQLite for local dev), JWT auth.
 
 ![Reports](docs/screenshots/07-reports.png)
@@ -38,3 +38,8 @@ Hosted: set `DATABASE_URL` and `JWT_KEY` on the API, `VITE_API_URL` on the web a
 | POS cart | Offline queued | Cashier inventory | Debts |
 |---|---|---|---|
 | ![](docs/screenshots/02-pos-cart.png) | ![](docs/screenshots/04-pos-offline-queued.png) | ![](docs/screenshots/06-inventory-cashier.png) | ![](docs/screenshots/08-customer-statement.png) |
+
+
+## Live demo note
+
+The hosted demo has no server: `web/src/mock.ts` is a TypeScript port of the API rules in `backend/`, seeded with demo data and kept in `sessionStorage` (it resets when the tab closes). The offline sale queue still works (go offline, charge a sale, sync later). Free hosting for .NET containers was not available without a card, so the real ASP.NET Core backend runs locally (`dotnet run`, or `docker build backend/SmartPos.Api`) and is covered by its smoke script. The mock is a separate implementation and is not tested by that script. Logins: owner@, manager@, cashier@smartpos.demo, password Demo@12345.
