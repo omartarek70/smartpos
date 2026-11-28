@@ -1,0 +1,21 @@
+# Copy this file to .github/workflows/build-windows.yml (the GitHub token used to publish this repo could not create workflow files).
+# It builds the Windows installer (NSIS .exe) and a portable .zip on a free GitHub-hosted Windows runner.
+name: Build Windows desktop app
+on: { workflow_dispatch: {}, push: { tags: ['desktop-v*'] } }
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+        working-directory: desktop
+      - run: npm run prepare-web
+        working-directory: desktop
+      - run: npm run dist
+        working-directory: desktop
+      - uses: actions/upload-artifact@v4
+        with: { name: smartpos-windows, path: |
+            desktop/dist/*.exe
+            desktop/dist/*.zip }

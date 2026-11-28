@@ -43,3 +43,6 @@ Hosted: set `DATABASE_URL` and `JWT_KEY` on the API, `VITE_API_URL` on the web a
 ## Live demo note
 
 The hosted demo has no server: `web/src/mock.ts` is a TypeScript port of the API rules in `backend/`, seeded with demo data and kept in `sessionStorage` (it resets when the tab closes). The offline sale queue still works (go offline, charge a sale, sync later). Free hosting for .NET containers was not available without a card, so the real ASP.NET Core backend runs locally (`dotnet run`, or `docker build backend/SmartPos.Api`) and is covered by its smoke script. The mock is a separate implementation and is not tested by that script. Logins: owner@, manager@, cashier@smartpos.demo, password Demo@12345.
+
+## Desktop
+`desktop/` has a basic Electron shell that runs this app in a Windows window with demo data. See `desktop/README.md` for what it does and does not do.
