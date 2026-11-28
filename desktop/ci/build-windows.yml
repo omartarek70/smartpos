@@ -16,6 +16,8 @@ jobs:
       - run: npm run dist
         working-directory: desktop
       - uses: actions/upload-artifact@v4
-        with: { name: smartpos-windows, path: |
+        with:
+          name: smartpos-windows
+          path: |
             desktop/dist/*.exe
-            desktop/dist/*.zip }
+            desktop/dist/*.zip
